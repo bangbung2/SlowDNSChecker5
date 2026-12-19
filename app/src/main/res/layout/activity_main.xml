@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnTabSingle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Tes Tunggal" />
+
+        <Button
+            android:id="@+id/btnTabBulk"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Bulk Cek" />
+
+        <Button
+            android:id="@+id/btnTabQ"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="QType" />
+    </LinearLayout>
+
+    <EditText
+        android:id="@+id/etDomain"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Domain tes (untuk query TXT)"
+        android:inputType="textUri"
+        android:singleLine="true"
+        android:text="google.com" />
+
+    <!-- PANEL TES TUNGGAL -->
+    <LinearLayout
+        android:id="@+id/panelSingle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <EditText
+            android:id="@+id/etResolver"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="IP Resolver (contoh: 165.21.100.88)"
+            android:inputType="textUri"
+            android:singleLine="true" />
+
+        <Button
+            android:id="@+id/btnTest"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tes Resolver" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnDetect"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Deteksi DNS Provider" />
+
+            <Button
+                android:id="@+id/btnTestProvider"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Tes DNS Provider" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- PANEL BULK -->
+    <LinearLayout
+        android:id="@+id/panelBulk"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <EditText
+            android:id="@+id/etBulk"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="top"
+            android:hint="Daftar resolver, satu IP per baris\n(boleh dipisah koma / spasi)"
+            android:inputType="textMultiLine|textNoSuggestions|textUri"
+            android:maxLines="5"
+            android:minLines="4" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnPaste"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Tempel" />
+
+            <Button
+                android:id="@+id/btnBulkStart"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Mulai" />
+
+            <Button
+                android:id="@+id/btnBulkStop"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:enabled="false"
+                android:text="Stop" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnCopySupported"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Salin Resolver yang SUPPORT" />
+    </LinearLayout>
+
+    <!-- PANEL CEK SEMUA QTYPE -->
+    <LinearLayout
+        android:id="@+id/panelQ"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <EditText
+            android:id="@+id/etQResolver"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="IP Resolver yang mau dicek semua QType"
+            android:inputType="textUri"
+            android:singleLine="true" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnQStart"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:text="Cek Semua QType" />
+
+            <Button
+                android:id="@+id/btnQStop"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:enabled="false"
+                android:text="Stop" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnCopyQ"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Salin QType yang SUPPORT" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:background="#546E7A"
+        android:gravity="center"
+        android:padding="8dp"
+        android:text="SIAP"
+        android:textColor="#FFFFFF"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="6dp"
+        android:layout_weight="1"
+        android:background="#121212">
+
+        <TextView
+            android:id="@+id/tvOutput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="10dp"
+            android:textColor="#FFFFFF"
+            android:textIsSelectable="true"
+            android:textSize="12sp"
+            android:typeface="monospace" />
+    </ScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnCopy"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Salin Hasil" />
+
+        <Button
+            android:id="@+id/btnClear"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Bersihkan" />
+    </LinearLayout>
+
+</LinearLayout>
